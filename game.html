@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOC Classroom</title>
+    <style>#unity-canvas{background:var(--bg);outline:none;width:100vw;height:100vh;display:block}#status{color:var(--muted);position:fixed;bottom:10px;left:12px}#status.bad{color:var(--bad)}#terminal{background:var(--bg);flex-direction:column;display:flex;position:fixed;inset:0}#terminal[hidden]{display:none}.terminal-bar{background:var(--panel);border-bottom:1px solid var(--border);flex:none;justify-content:space-between;align-items:center;height:32px;padding:0 8px 0 12px;display:flex}#terminal iframe{border:none;flex:1;width:100%}#gate{z-index:20;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:#0e1014d1;place-items:center;padding:16px;display:grid;position:fixed;inset:0}#gate[hidden],#gate form[hidden]{display:none}.gate-panel{background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--accent);width:min(360px,100%);padding:18px 20px 14px}.gate-brand{letter-spacing:.12em;color:var(--accent);font-size:11px}.gate-panel h1{margin:4px 0 14px;font-size:16px;font-weight:600}.gate-panel form{flex-direction:column;gap:8px;display:flex}.gate-panel label{color:var(--muted);flex-direction:column;gap:3px;font-size:11.5px;display:flex}.gate-panel input{padding:6px 8px;font-size:13px}.gate-panel button{padding:6px 10px}.gate-or{text-align:center;color:var(--muted);font-size:11px}.gate-row{gap:8px;display:flex}.gate-row button{flex:1}.gate-panel p{margin:10px 0 0}.gate-panel p:empty,#gate-account:empty{display:none}#me-chip{z-index:5;background:var(--panel);border:1px solid var(--border);align-items:center;gap:8px;max-width:calc(100vw - 20px);padding:3px 4px 3px 10px;display:flex;position:fixed;top:10px;right:10px}#me-chip[hidden],#terminal:not([hidden])~#me-chip{display:none}#me-chip .dot{background:var(--ok);border-radius:50%;flex:none;width:7px;height:7px}#me-name{max-width:24ch;font-weight:600}</style>
+    <script type="module" crossorigin src="./assets/game-sn-wQ79j.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="./assets/game-BM0OxdsE.css">
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="status" class="mono">Loading classroom… 0%</div>
+
+    <div id="terminal" hidden>
+      <div class="terminal-bar">
+        <span id="terminal-title" class="mono">Investigation</span>
+        <button id="terminal-back">Back to classroom</button>
+      </div>
+      <iframe id="terminal-frame" title="SOC investigation"></iframe>
+    </div>
+
+    <div id="me-chip" hidden>
+      <span class="dot"></span>
+      <span id="me-name" class="ellipsis"></span>
+      <span id="me-count" class="muted small mono"></span>
+      <button id="me-signout" class="text-button">Sign out</button>
+    </div>
+
+    <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-panel">
+        <div class="gate-brand mono">VEYDAR SOC</div>
+        <h1 id="gate-title">Sign in to the SOC classroom</h1>
+        <form id="gate-auth" hidden>
+          <button type="button" id="gate-google" class="primary">Sign in with Google</button>
+          <div class="gate-or">or with email</div>
+          <label>Email <input id="gate-email" type="email" autocomplete="email" required /></label>
+          <label>Password <input id="gate-password" type="password" autocomplete="current-password" minlength="6" required /></label>
+          <div class="gate-row">
+            <button type="submit">Sign in</button>
+            <button type="button" id="gate-email-create">Create account</button>
+          </div>
+        </form>
+        <form id="gate-name" hidden>
+          <div id="gate-account" class="muted small"></div>
+          <label>Enter your name <input id="gate-name-input" maxlength="24" autocomplete="nickname" required /></label>
+          <button type="submit" class="primary">Enter classroom</button>
+          <button type="button" id="gate-switch" class="text-button" hidden>Use another account</button>
+        </form>
+        <p id="gate-mode" class="muted small"></p>
+        <p id="gate-error" class="bad small" role="alert"></p>
+      </div>
+    </div>
+
+  </body>
+</html>
